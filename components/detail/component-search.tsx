@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { CommandPalette, type CommandAction } from '@/components/ui/command-palette'
-import { COMPONENTS, getComponentHref, type ComponentItem } from '@/lib/components-registry'
+import { BLOCKS, COMPONENTS, getComponentHref, type ComponentItem } from '@/lib/components-registry'
 
 const PAGES: { id: string; label: string; detail: string; href: string; keywords: string[] }[] = [
   { id: 'page-home', label: 'Home', detail: 'Start page', href: '/', keywords: ['index', 'start'] },
@@ -63,6 +63,24 @@ function componentAction(item: ComponentItem, navigate: (href: string) => void):
   }
 }
 
+function blockActions(navigate: (href: string) => void): CommandAction[] {
+  return BLOCKS.flatMap((item) => {
+    const group = BLOCKS.find((entry) => entry.id === item.parent)
+    if (!group || !item.href) return []
+    const href = item.href
+    return [
+      {
+        id: `block-${item.id}`,
+        label: `${group.name} ${item.name}`,
+        detail: item.description,
+        section: 'Blocks',
+        keywords: [item.id, group.id, group.name, 'block', ...(item.isNew ? ['new'] : [])],
+        perform: () => navigate(href),
+      },
+    ]
+  })
+}
+
 const noopSubscribe = () => () => {}
 const isAppleClient = () => /mac|iphone|ipad|ipod/i.test(window.navigator.userAgent)
 
@@ -94,7 +112,7 @@ export interface ComponentSearchProviderProps {
 
 function SearchRoot({
   children,
-  placeholder = 'Search pages and components…',
+  placeholder = 'Search pages, components and blocks…',
   emptyState = 'Nothing matches that search.',
   title = 'Search',
 }: ComponentSearchProviderProps) {
@@ -114,6 +132,7 @@ function SearchRoot({
         perform: () => navigate(page.href),
       })),
       ...COMPONENTS.map((item) => componentAction(item, navigate)),
+      ...blockActions(navigate),
     ],
     [navigate],
   )

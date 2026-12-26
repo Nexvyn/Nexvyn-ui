@@ -258,15 +258,15 @@ export const BLOCKS: ComponentItem[] = [
   footerSimpleMetadata,
   footerColumnsMetadata,
   footerCenteredMetadata,
+  footerNewsletterMetadata,
+  footerLanguageMetadata,
+  footerWordmarkMetadata,
+  footerSignatureMetadata,
   faqMetadata,
   faqAccordionMetadata,
   faqGroupedMetadata,
   faqNumberedMetadata,
   faqIconsMetadata,
-  footerNewsletterMetadata,
-  footerLanguageMetadata,
-  footerWordmarkMetadata,
-  footerSignatureMetadata,
   loginMetadata,
   loginSocialMetadata,
   loginEmailMetadata,
@@ -283,7 +283,7 @@ export const BLOCKS: ComponentItem[] = [
   socialProofLogosMarqueeMetadata,
   socialProofTestimonialsMetadata,
   socialProofTestimonialsMarqueeMetadata,
-]
+].map((item) => ({ ...item, isNew: true }))
 
 export function getComponentHref(id: string): string {
   return `/components/${id}`
