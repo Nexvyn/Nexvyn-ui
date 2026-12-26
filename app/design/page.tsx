@@ -198,7 +198,7 @@ export default function DesignPage() {
         <div className="grid gap-3 px-4 pt-16 pb-8 md:h-full md:min-h-180 md:w-max md:auto-cols-[18rem] md:grid-flow-col md:grid-rows-3 md:gap-4 md:px-6 md:pb-6">
           <div className="flex flex-col justify-end gap-3 pb-2 md:col-start-1 md:row-start-1">
             <AnimatedTitle
-              title="Design"
+              as="h1" title="Design"
               className="text-2xl sm:text-3xl font-normal tracking-tight"
             />
             <p className="text-sm leading-relaxed text-(--color-muted) text-pretty">

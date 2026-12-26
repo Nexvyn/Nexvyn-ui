@@ -24,6 +24,7 @@ export async function generateMetadata({
       item.description ??
       `${item.name}, an accessible React component built with TypeScript and Tailwind CSS.`,
     path: `/components/${item.id}`,
+    image: { url: `/og/${item.id}`, alt: `${item.name} | Nexvyn UI` },
   })
 }
 

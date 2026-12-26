@@ -222,7 +222,7 @@ export default function ChangelogPage() {
       >
         <div className="max-w-2xl mx-auto pt-16 pb-8 md:py-16 px-4 sm:px-6">
           <AnimatedTitle
-            title="Changelog"
+            as="h1" title="Changelog"
             className="text-2xl sm:text-3xl font-normal tracking-tight mb-4"
           />
           <p className="text-base leading-relaxed text-(--color-muted) max-w-lg text-pretty">

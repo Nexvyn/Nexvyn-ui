@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: SITE_KEYWORDS,
-  authors: [{ name: 'Nexvyn', url: 'https://github.com/Nexvyn' }],
+  authors: [{ name: 'Nexvyn', url: 'https://nexvyn.dev' }],
   creator: 'Nexvyn',
   publisher: 'Nexvyn',
   category: 'technology',
@@ -124,7 +124,7 @@ const JSON_LD = JSON.stringify({
       alternateName: SITE_ALTERNATE_NAMES,
       url: SITE_URL,
       logo: `${SITE_URL}/icon-512.png`,
-      sameAs: ['https://github.com/Nexvyn', 'https://x.com/Nexvyn'],
+      sameAs: ['https://nexvyn.dev', 'https://github.com/Nexvyn', 'https://x.com/Nexvyn'],
     },
   ],
 })

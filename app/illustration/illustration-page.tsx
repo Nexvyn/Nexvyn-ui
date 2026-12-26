@@ -47,7 +47,7 @@ export default function IllustrationPage() {
         />
         <div className="max-w-4xl mx-auto py-4 md:py-6 px-3 sm:px-4 flex flex-col items-center min-h-full gap-8">
           <AnimatedTitle
-            title="Illustration"
+            as="h1" title="Illustration"
             className="text-2xl sm:text-3xl font-normal tracking-tight"
           />
 

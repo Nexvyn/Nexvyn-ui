@@ -39,12 +39,14 @@ interface PageMetadataOptions {
   title?: string
   description?: string
   path: string
+  image?: { url: string; alt: string }
 }
 
 export function pageMetadata({
   title,
   description = SITE_DESCRIPTION,
   path,
+  image,
 }: PageMetadataOptions): Metadata {
   const socialTitle = title ? `${title} | ${SITE_SEARCH_NAME}` : SITE_HOME_TITLE
 
@@ -59,7 +61,7 @@ export function pageMetadata({
       title: socialTitle,
       description,
       locale: 'en_US',
-      images: [OG_IMAGE],
+      images: [image ? { ...OG_IMAGE, ...image } : OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
@@ -67,7 +69,7 @@ export function pageMetadata({
       creator: '@Nexvyn',
       title: socialTitle,
       description,
-      images: ['/twitter-image.png'],
+      images: [image ? { url: image.url, alt: image.alt } : '/twitter-image.png'],
     },
   }
 }

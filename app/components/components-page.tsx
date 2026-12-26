@@ -161,7 +161,7 @@ function ComponentsPageContent() {
       <main className="mx-auto w-full max-w-325 flex-1 px-4 pb-2 pt-4 sm:px-6 md:px-12 md:pb-4 md:pt-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2">
           <AnimatedTitle
-            title="Components"
+            as="h1" title="Components"
             className="text-2xl font-normal tracking-tight sm:text-3xl"
           />
           <div className="flex items-center gap-2">

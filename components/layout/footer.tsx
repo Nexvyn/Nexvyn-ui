@@ -7,12 +7,22 @@ export function Footer(_props?: { showWordmark?: boolean }) {
         <span className="text-center text-sm">
           Designed and developed by{' '}
           <a
-            href="https://x.com/nexvyn"
+            href="https://nexvyn.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="font-normal text-(--color-fg) underline-offset-4 hover:underline"
           >
             Nexvyn
+          </a>
+          {' · '}
+          <a
+            href="https://x.com/nexvyn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nexvyn on X"
+            className="font-normal text-(--color-fg) underline-offset-4 hover:underline"
+          >
+            X
           </a>
         </span>
       </div>

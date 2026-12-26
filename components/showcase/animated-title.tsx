@@ -8,6 +8,7 @@ interface AnimatedTitleProps {
   right?: string
   className?: string
   animate?: boolean
+  as?: 'div' | 'h1'
 }
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
@@ -51,11 +52,11 @@ function AnimatedChars({
   )
 }
 
-export function AnimatedTitle({ title, right, className, animate = true }: AnimatedTitleProps) {
+export function AnimatedTitle({ title, right, className, animate = true, as: Tag = 'div' }: AnimatedTitleProps) {
   return (
-    <div className={cn('flex items-baseline justify-between leading-none', className)}>
+    <Tag className={cn('flex items-baseline justify-between leading-none', className)} aria-label={Tag === 'h1' ? title : undefined}>
       <AnimatedChars text={title} animate={animate} />
       {right && <AnimatedChars text={right} animate={animate} delay={title.length * STAGGER} />}
-    </div>
+    </Tag>
   )
 }
