@@ -5,7 +5,7 @@
 </div>
 
 <p align="center">
-  <strong>34 carefully crafted React components for design engineers.</strong>
+  <strong>Thoughtfully crafted UI components and interactions, ready to use in your next project.</strong>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/shadcn-registry-18181b?style=flat-square" alt="shadcn registry" />
 </p>
 
-Nexvyn UI is a component registry for polished interfaces and expressive interactions. Built with React, TypeScript, Tailwind CSS, Motion, and Radix primitives, each implementation is available as source you can customize in your own codebase.
+Install only the components you need. The source lives in your project, so you can customize it to make it your own.
 
 ## Quick start
 
