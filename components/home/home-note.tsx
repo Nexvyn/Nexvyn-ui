@@ -44,7 +44,7 @@ export function HomeNote() {
           >
             components
           </Link>
-          . Blocks are coming next.
+          .
         </p>
         <p>Take your time. Enjoy the visit.</p>
       </div>
